@@ -13,5 +13,6 @@ A fork of DialogueNodes by <a href='https://github.com/nagidev/DialogueNodes'>Na
 
 ## Extra Features
 - Added support for global and local variables
+- Support for user created custom Dialogue Nodes
 - Story variables can be accessed from anywhere in your project using the StoryManager singleton
 - Support for external events
