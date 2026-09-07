@@ -13,9 +13,4 @@ Alternatively, the `start_event` method mentioned earlier has an optional param 
 Once the external script wants to pass control back to the dialog box, it should call `StoryManager.end_event`.
 
 # Communicating Back to the Dialogue World
-To get information obtained during an event back to the `DialogueParser` you'll need to set a global variable using the interface provided by `StoryManager`.  
-
-The `DialogueParser` creates its own copy of `variables` upon start and updates the list of global variables inside `StoryManager` upon completion. Due to this slight desync, its not entirely clear whether the value held by the parser or StoryManager is correct after an event. To remedy this, the parser is assumed to be correct unless explicitly told otherwise. To do so, when altering a variable during an event, use `StoryManager.set_event_variable` instead of `StoryManager.set_variable`. When the event ends, any variables set this way will be injected into the parser.
-
->[!note]
-> At the moment, passing a non-declared global variable name will fail, however technically it could be possible to modify a local variable this way. I may implement this behavior once I have a proper testing environment set up.
+To get information obtained during an event back to the `DialogueParser` you'll need to set a global variable using the interface provided by `StoryManager`.  This can be done using the regular `set_variable` method.
