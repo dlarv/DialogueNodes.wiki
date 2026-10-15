@@ -12,16 +12,18 @@ Create a new node inheriting from the BaseDialogueNode abstract class.
 >
 > Instead, pass the `text_changed` signal into the `_register_timer` method. This will delay the action being registered until after the user has stopped typing for 0.5 seconds. Or don't, I'm not your mom.
 
+Additionally, some nodes want access to a list of variables or characters. To connect your node to these subsystems, simply override the `subscribe_to_variables` or `subscribe_to_characters` methods to return true, respectively. 
+
 > [!important]
 > Make sure your new node is a @tool script. You'll likely get a warning if you forget, but just in case.
 
->[!important] Reason for DialogueNodeProcessor 
+>[!note] 
 >Previously, you'd include your node's process logic inside the class itself, which was convenient, as everything was in the same place.
 >However, this would cause issues when trying to export your project.
 >`EditorUndoRedoManager` dne when project is exported. Since the nodes reference this object, you'll want to exclude the nodes/ directory inside your export settings. But this will cause a error when exporting your project, if your process logic is stored w/in that directory too.
 >As such, the process logic is defined separate from the nodes, where it can be accessed by both the editor and at runtime.
 
-Additionally, some nodes want access to a list of variables or characters. To connect your node to these subsystems, simply override the `subscribe_to_variables` or `subscribe_to_characters` methods to return true, respectively. 
+
 
 # Step 2
 Register your custom node in project settings.
